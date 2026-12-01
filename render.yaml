@@ -4,7 +4,7 @@ services:
     runtime: node
     rootDir: backend
     plan: free
-    buildCommand: npm ci && NODE_OPTIONS="--max-old-space-size=450" npm run build
+    buildCommand: npm ci && NODE_OPTIONS="--max-old-space-size=1536" npm run build
     startCommand: npm run start
     healthCheckPath: /_health
     envVars:
@@ -20,8 +20,6 @@ services:
         value: "false"
       - key: IS_PROXIED
         value: "true"
-      - key: PUBLIC_URL
-        value: https://cms.denisptra.my.id
       - key: APP_KEYS
         generateValue: true
       - key: API_TOKEN_SALT
