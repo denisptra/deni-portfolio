@@ -1,0 +1,27 @@
+{
+  "kind": "collectionType",
+  "collectionName": "skills",
+  "info": {
+    "singularName": "skill",
+    "pluralName": "skills",
+    "displayName": "Skill Group",
+    "description": "Grouped technical skills and certifications."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "category": {
+      "type": "string",
+      "required": true
+    },
+    "items": {
+      "type": "json",
+      "required": true
+    },
+    "sortOrder": {
+      "type": "integer",
+      "default": 10
+    }
+  }
+}

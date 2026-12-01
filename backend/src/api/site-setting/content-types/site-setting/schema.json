@@ -1,0 +1,95 @@
+{
+  "kind": "singleType",
+  "collectionName": "site_settings",
+  "info": {
+    "singularName": "site-setting",
+    "pluralName": "site-settings",
+    "displayName": "Site Setting",
+    "description": "Global portfolio profile, hero copy, theme style controls, and contact details."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "siteName": {
+      "type": "string",
+      "default": "denisptra"
+    },
+    "ownerName": {
+      "type": "string",
+      "default": "Deni Trio Saputra"
+    },
+    "headlineTop": {
+      "type": "string",
+      "default": "Crafting Digital Products"
+    },
+    "headlineBottom": {
+      "type": "string",
+      "default": "With Code & Creative Soul"
+    },
+    "roleTitle": {
+      "type": "string",
+      "default": "Software Engineer · Frontend & UI/UX Designer"
+    },
+    "shortBio": {
+      "type": "text"
+    },
+    "aboutHeading": {
+      "type": "string",
+      "default": "Turning Ideas Into Real Products"
+    },
+    "aboutDescription": {
+      "type": "text"
+    },
+    "location": {
+      "type": "string",
+      "default": "Jakarta Selatan, Indonesia"
+    },
+    "email": {
+      "type": "string",
+      "default": "denitri0609@gmail.com"
+    },
+    "phone": {
+      "type": "string",
+      "default": "(+62) 878 7170 4303"
+    },
+    "linkedinUrl": {
+      "type": "string",
+      "default": "https://www.linkedin.com/in/denisptra/"
+    },
+    "githubUrl": {
+      "type": "string",
+      "default": "https://github.com/denisptra"
+    },
+    "instagramUrl": {
+      "type": "string",
+      "default": "https://instagram.com/denisptra"
+    },
+    "yearsExp": {
+      "type": "string",
+      "default": "2+ Years"
+    },
+    "gpaLabel": {
+      "type": "string",
+      "default": "3.71 / 4.00"
+    },
+    "cvUrl": {
+      "type": "string",
+      "default": "/cv/Deni-Trio-Saputra-CV-2026.pdf"
+    },
+    "themePreset": {
+      "type": "enumeration",
+      "enum": ["obsidian-lime", "midnight-cyan", "carbon-orange", "violet-noir"],
+      "default": "obsidian-lime"
+    },
+    "customAccentHex": {
+      "type": "string",
+      "default": "#95EC33"
+    },
+    "cardStyle": {
+      "type": "enumeration",
+      "enum": ["soft-rounded", "editorial-sharp"],
+      "default": "soft-rounded"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "kind": "collectionType",
+  "collectionName": "story_revisions",
+  "info": {
+    "singularName": "story-revision",
+    "pluralName": "story-revisions",
+    "displayName": "Story Revision (History)",
+    "description": "Automatic open-source version snapshots whenever a story is saved."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "storyDocumentId": {
+      "type": "string",
+      "required": true
+    },
+    "versionNumber": {
+      "type": "integer",
+      "required": true,
+      "default": 1
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "mood": {
+      "type": "string"
+    },
+    "excerpt": {
+      "type": "text"
+    },
+    "body": {
+      "type": "richtext"
+    },
+    "savedAt": {
+      "type": "datetime"
+    }
+  }
+}

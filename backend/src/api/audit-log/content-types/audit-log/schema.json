@@ -1,0 +1,35 @@
+{
+  "kind": "collectionType",
+  "collectionName": "audit_logs",
+  "info": {
+    "singularName": "audit-log",
+    "pluralName": "audit-logs",
+    "displayName": "Audit Log (Open Source)",
+    "description": "Private admin activity history for content mutations."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "action": {
+      "type": "string",
+      "required": true
+    },
+    "entityUid": {
+      "type": "string",
+      "required": true
+    },
+    "recordId": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "payloadSnapshot": {
+      "type": "json"
+    },
+    "occurredAt": {
+      "type": "datetime"
+    }
+  }
+}
