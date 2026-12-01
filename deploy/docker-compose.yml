@@ -2,20 +2,32 @@ name: deni-portfolio-cms
 
 services:
   cms:
-    build:
-      context: ../backend
+    image: node:22-slim
+    user: "1000:1000"
+    working_dir: /opt/app
+    command: ["./node_modules/.bin/strapi", "start"]
     restart: unless-stopped
     env_file: .env
+    environment:
+      NODE_ENV: production
+      NODE_OPTIONS: "--max-old-space-size=384"
+    mem_limit: 512m
+    memswap_limit: 1024m
+    cpus: 1.0
     ports:
       - "127.0.0.1:1337:1337"
     volumes:
-      - uploads:/opt/app/public/uploads
+      - ../backend:/opt/app
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:1337/_health').then(r=>process.exit(r.status===204?0:1)).catch(()=>process.exit(1))"]
       interval: 30s
       timeout: 5s
       retries: 3
       start_period: 120s
-
-volumes:
-  uploads:

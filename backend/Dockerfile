@@ -5,12 +5,15 @@ WORKDIR /opt/app
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/*
 
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN npm ci --omit=dev --no-audit --no-fund && npm cache clean --force
 
 COPY . .
 
 ENV NODE_ENV=production
-RUN NODE_OPTIONS="--max-old-space-size=1536" npm run build
+RUN mkdir -p /opt/app/public/uploads \
+  && chown -R node:node /opt/app/public /opt/app/dist
+
+USER node
 
 EXPOSE 1337
 
