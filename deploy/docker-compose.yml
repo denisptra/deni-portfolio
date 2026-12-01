@@ -1,0 +1,21 @@
+name: deni-portfolio-cms
+
+services:
+  cms:
+    build:
+      context: ../backend
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:1337:1337"
+    volumes:
+      - uploads:/opt/app/public/uploads
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:1337/_health').then(r=>process.exit(r.status===204?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 120s
+
+volumes:
+  uploads:
